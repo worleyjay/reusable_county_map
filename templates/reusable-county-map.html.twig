@@ -1,0 +1,19 @@
+<div class="reusable-county-map" id="{{ map_id }}">
+  {% if title %}
+    <h2 class="reusable-county-map__title">{{ title }}</h2>
+  {% endif %}
+
+  <div class="reusable-county-map__canvas" data-county-map-canvas></div>
+
+  <div class="reusable-county-map__controls">
+    <label class="reusable-county-map__label" for="{{ map_id }}-county-select">County</label>
+    <select id="{{ map_id }}-county-select" class="reusable-county-map__select" data-county-map-select>
+      <option value="">- Select County -</option>
+      {% for county_name, county_label in county_options %}
+        <option value="{{ county_name }}">{{ county_label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="reusable-county-map__details" data-county-map-details aria-live="polite"></div>
+</div>

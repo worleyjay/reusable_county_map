@@ -1,0 +1,12 @@
+name: Reusable County Map
+description: Provides a reusable Missouri county map driven by county taxonomy terms with configurable colors, text, and link behavior.
+package: Custom
+
+type: module
+core_version_requirement: ^10 || ^11
+
+dependencies:
+  - drupal:taxonomy
+  - drupal:field
+  - drupal:text
+  - drupal:link

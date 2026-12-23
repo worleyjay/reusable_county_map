@@ -1,0 +1,61 @@
+<?php
+
+use Drupal\field\Entity\FieldConfig;
+use Drupal\field\Entity\FieldStorageConfig;
+use Drupal\taxonomy\Entity\Vocabulary;
+
+/**
+ * Implements hook_install().
+ */
+function reusable_county_map_install() {
+  if (!Vocabulary::load('counties')) {
+    Vocabulary::create([
+      'vid' => 'counties',
+      'name' => 'Counties',
+      'description' => 'County terms used by the reusable county map.',
+    ])->save();
+  }
+
+  $fields = [
+    'field_county_color' => [
+      'type' => 'string',
+      'label' => 'County map color',
+      'settings' => ['max_length' => 7],
+      'description' => 'Hex color for this county on the map, such as #44C0DE.',
+    ],
+    'field_county_text' => [
+      'type' => 'text_long',
+      'label' => 'County map text',
+      'settings' => [],
+      'description' => 'Text shown when this county is selected.',
+    ],
+    'field_county_link' => [
+      'type' => 'link',
+      'label' => 'County map link',
+      'settings' => [],
+      'description' => 'Optional county-specific link. This is used when the block link mode is County term link.',
+    ],
+  ];
+
+  foreach ($fields as $field_name => $definition) {
+    if (!FieldStorageConfig::loadByName('taxonomy_term', $field_name)) {
+      FieldStorageConfig::create([
+        'field_name' => $field_name,
+        'entity_type' => 'taxonomy_term',
+        'type' => $definition['type'],
+        'settings' => $definition['settings'],
+      ])->save();
+    }
+
+    if (!FieldConfig::loadByName('taxonomy_term', 'counties', $field_name)) {
+      FieldConfig::create([
+        'field_name' => $field_name,
+        'entity_type' => 'taxonomy_term',
+        'bundle' => 'counties',
+        'label' => $definition['label'],
+        'description' => $definition['description'],
+        'required' => FALSE,
+      ])->save();
+    }
+  }
+}

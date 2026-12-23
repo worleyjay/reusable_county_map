@@ -1,0 +1,65 @@
+.reusable-county-map {
+  position: relative;
+  max-width: 100%;
+}
+
+.reusable-county-map__canvas {
+  position: relative;
+  width: 100%;
+  min-height: 320px;
+}
+
+.reusable-county-map__canvas svg {
+  display: block;
+  margin: 10px auto;
+  max-width: 100%;
+}
+
+.reusable-county-map__county {
+  stroke: #ffffff;
+  stroke-width: 1px;
+  cursor: pointer;
+}
+
+.reusable-county-map__county:focus,
+.reusable-county-map__county:hover {
+  stroke-width: 2.25px;
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.reusable-county-map__tooltip {
+  position: absolute;
+  z-index: 2;
+  min-width: 125px;
+  max-width: 220px;
+  padding: 8px;
+  font-family: sans-serif;
+  font-size: 14px;
+  text-align: center;
+  border: 1px solid lightgray;
+  background: #ffffff;
+  border-radius: 8px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.reusable-county-map__controls {
+  background-color: #81aecd;
+  padding: 10px;
+  text-align: center;
+}
+
+.reusable-county-map__label {
+  margin-right: 8px;
+  font-weight: 700;
+}
+
+.reusable-county-map__select {
+  max-width: 320px;
+  width: 100%;
+}
+
+.reusable-county-map__details {
+  margin-top: 1rem;
+}

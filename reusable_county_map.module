@@ -1,0 +1,22 @@
+<?php
+
+/**
+ * @file
+ * Theme hooks for the Reusable County Map module.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function reusable_county_map_theme($existing, $type, $theme, $path) {
+  return [
+    'reusable_county_map' => [
+      'variables' => [
+        'map_id' => NULL,
+        'county_options' => [],
+        'title' => NULL,
+      ],
+      'template' => 'reusable-county-map',
+    ],
+  ];
+}
